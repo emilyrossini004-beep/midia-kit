@@ -145,6 +145,22 @@ h1 span{position:absolute;line-height:1}
 .quando{margin-top:12px;font-size:13px}
 @media(max-width:700px){.dados dl{grid-template-columns:repeat(2,minmax(0,1fr))}.retrato img{object-position:55% 30%}}
 
+/* Um dia meu: o vídeo no meio, os momentos em volta */
+.volta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"maq video tre" "ski video tre";gap:40px clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.centro{grid-area:video}
+.centro video{display:block;width:100%;aspect-ratio:9/16;border:5px solid var(--vinho);border-radius:24px;background:var(--vinho)}
+.maq{grid-area:maq}.tre{grid-area:tre}.ski{grid-area:ski}
+.ponto button{display:block;width:100%;max-width:280px;padding:0;border:7px solid var(--leite);border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--vinho);transform:rotate(-3deg);cursor:pointer}
+.tre button{transform:rotate(3deg)}.ski button{transform:rotate(2deg)}
+.ponto button:hover{transform:none}
+.ponto img{display:block;width:100%;height:auto}
+.ponto h3{font:400 34px/1.1 var(--serifa);margin-top:18px}
+.ponto p{margin-top:6px}
+.ponto .cabe{font-weight:800;font-size:18px;line-height:1.3;margin-top:10px}
+.ponto .cabe span{display:inline-block;margin:0 8px 4px 0;padding:1px 8px;background:var(--limao);color:var(--vinho);font-size:14px;font-weight:700}
+.tre button{margin-left:auto}
+@media(max-width:860px){.volta{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"video video" "maq tre" "ski ski";gap:36px 18px;align-items:start}.centro{width:min(100%,340px);margin:0 auto}.ponto h3{font-size:26px}.ski{width:calc(50% - 9px);justify-self:center}}
+
 /* Contato */
 .contato{position:relative;overflow:hidden;background:var(--cotele) url(img/cotele.jpg) center top/720px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .contato h2{font-size:clamp(46px,8vw,92px);line-height:.98}
@@ -249,6 +265,17 @@ footer{padding:26px var(--lado);font-size:15px}
       <p class="onde"><b>Onde estão:</b> no TikTok, 72% no Brasil e 25% em Portugal. No Instagram, 80% no Brasil e 15% em Portugal.</p>
       <p class="quando">Dados de dezembro de 2026. TikTok: 20 a 26/12. Instagram: 28/11 a 27/12. As curtidas do TikTok incluem os posts de engenharia.</p>
     </div>
+  </div>
+</section>
+
+<section class="claro" id="dia">
+  <h2>Onde a sua marca entra no meu dia</h2>
+  <p class="intro">Assista ao meu vlog e toque numa foto para ir até aquele momento.</p>
+  <div class="volta">
+    <div class="centro"><video id="vlog" src="videos/rotina.mp4" poster="img/capa-rotina.jpg" controls playsinline preload="none" aria-label="Um dia meu em Portugal"></video></div>
+    <article class="ponto maq"><button type="button" data-t="25.6" aria-label="Ver maquiagem no vídeo"><img src="img/quadro-maquiagem.jpg" alt="Emily no momento de maquiagem" width="640" height="800" loading="lazy"></button><h3>Maquiagem</h3><p>Me arrumando antes do treino, conversando com a câmera.</p><p class="cabe"><span>Cabe aqui</span>Maquiagem e cabelo</p></article>
+    <article class="ponto tre"><button type="button" data-t="47.5" aria-label="Ver treino no vídeo"><img src="img/quadro-treino.jpg" alt="Emily no momento de treino" width="640" height="800" loading="lazy"></button><h3>Treino</h3><p>Circuito de cross, alongamento e a volta para casa.</p><p class="cabe"><span>Cabe aqui</span>Roupa de treino, acessórios e hidratação</p></article>
+    <article class="ponto ski"><button type="button" data-t="82" aria-label="Ver skincare no vídeo"><img src="img/quadro-skincare.jpg" alt="Emily no momento de skincare" width="640" height="800" loading="lazy"></button><h3>Skincare</h3><p>Os cuidados da noite, antes de dormir.</p><p class="cabe"><span>Cabe aqui</span>Limpeza, séruns e hidratantes</p></article>
   </div>
 </section>
 
@@ -358,7 +385,7 @@ const cartoes = VIDEOS.map(v => {
   if (v.tituloNaCapa) tela.append(el('div', { className: 'titulo-capa', ariaHidden: 'true' }, v.tituloNaCapa[0], el('em', { textContent: v.tituloNaCapa[1] })));
   const play = el('button', { className: 'play', type: 'button', ariaLabel: 'Assistir: ' + v.titulo }, el('i', {}, icone('tocar')));
   play.onclick = () => {
-    document.querySelectorAll('.tela video').forEach(x => x.pause());
+    document.querySelectorAll('.tela video, #vlog').forEach(x => x.pause());
     const filme = el('video', { src: v.arquivo, poster: v.capa, controls: true, playsInline: true });
     tela.replaceChildren(filme); filme.focus(); filme.play().catch(() => {});
   };
@@ -394,6 +421,15 @@ const canais = document.getElementById('canais');
   li.append(valor ? el('a', { href, textContent: texto }) : el('span', { className: 'falta', textContent: 'a preencher' }));
   canais.append(li);
 });
+
+/* Tocar numa foto leva o vlog até aquele momento */
+const vlog = document.getElementById('vlog');
+document.querySelectorAll('.ponto button').forEach(b => b.onclick = () => {
+  const ir = () => { vlog.currentTime = +b.dataset.t; vlog.play().catch(() => {}); };
+  if (vlog.readyState) ir(); else { vlog.addEventListener('loadedmetadata', ir, { once: true }); vlog.load(); }
+  vlog.scrollIntoView({ block: 'center' });
+});
+vlog.addEventListener('play', () => document.querySelectorAll('.tela video').forEach(x => x.pause()));
 
 /* Os quatro momentos só tocam quando estão na tela */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
