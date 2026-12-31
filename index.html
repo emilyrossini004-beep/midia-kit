@@ -159,6 +159,18 @@ h1 span{position:absolute;line-height:1}
 .ponto .cabe{font-weight:800;font-size:18px;line-height:1.3;margin-top:10px}
 .ponto .cabe span{display:inline-block;margin:0 8px 4px 0;padding:1px 8px;background:var(--limao);color:var(--vinho);font-size:14px;font-weight:700}
 .tre button{margin-left:auto}
+.sub{font:400 clamp(28px,3.6vw,40px)/1.1 var(--serifa);margin-top:clamp(56px,7vw,88px)}
+.rotina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.rotina .centro{grid-area:auto}
+.produtos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+.produtos button{display:block;width:100%;border:5px solid var(--leite);border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px var(--vinho);transform:rotate(-2deg)}
+.produtos li:nth-child(even) button{transform:rotate(2deg)}
+.produtos button:hover{transform:none}
+.produtos img{display:block;width:100%;height:auto}
+.produtos p{margin-top:12px;font-size:15px;line-height:1.3}
+.produtos b{display:block;font-size:17px}
+@media(min-width:1100px){.produtos.dez{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:860px){.rotina{grid-template-columns:minmax(0,1fr)}.rotina .centro{width:min(100%,340px);margin:0 auto}.produtos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.volta{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"video video" "maq tre" "ski ski";gap:36px 18px;align-items:start}.centro{width:min(100%,340px);margin:0 auto}.ponto h3{font-size:26px}.ski{width:calc(50% - 9px);justify-self:center}}
 
 /* Contato */
@@ -247,8 +259,8 @@ footer{padding:26px var(--lado);font-size:15px}
   <h2>Consigo sair do comum</h2>
   <p class="intro">Dois posts meus que foram longe no TikTok. Os dois são sobre <mark>engenharia</mark>, a minha área de estudo, e não sobre beleza.</p>
   <ul class="numeros">
-    <li><b>101,1 mil</b><strong>visualizações, post de engenharia</strong>A ponte de macarrão que montamos para um campeonato, calculada para aguentar 150 kg.<br><a href="https://www.tiktok.com/@ems.r00/photo/7368267099749289221">Ver o post da ponte</a></li>
-    <li><b>64,5 mil</b><strong>visualizações, vídeo de engenharia</strong>Uma hora e meia de cálculo perdida por causa de um número errado.<br><a href="https://www.tiktok.com/@ems.r00/video/7431354392458104070">Ver o vídeo do cálculo</a></li>
+    <li><b>101,1 mil</b><strong>visualizações, post de engenharia</strong>A ponte de macarrão que montamos para um campeonato, calculada para aguentar 150 kg.<br><a href="https://www.tiktok.com/@daily.emss_/photo/7368267099749289221">Ver o post da ponte</a></li>
+    <li><b>64,5 mil</b><strong>visualizações, vídeo de engenharia</strong>Uma hora e meia de cálculo perdida por causa de um número errado.<br><a href="https://www.tiktok.com/@daily.emss_/video/7431354392458104070">Ver o vídeo do cálculo</a></li>
   </ul>
   <p class="nota">Números de 28 de dezembro de 2026.</p>
 </section>
@@ -277,6 +289,40 @@ footer{padding:26px var(--lado);font-size:15px}
     <article class="ponto tre"><button type="button" data-t="47.5" aria-label="Ver treino no vídeo"><img src="img/quadro-treino.jpg" alt="Emily no momento de treino" width="640" height="800" loading="lazy"></button><h3>Treino</h3><p>Circuito de cross, alongamento e a volta para casa.</p><p class="cabe"><span>Cabe aqui</span>Roupa de treino, acessórios e hidratação</p></article>
     <article class="ponto ski"><button type="button" data-t="82" aria-label="Ver skincare no vídeo"><img src="img/quadro-skincare.jpg" alt="Emily no momento de skincare" width="640" height="800" loading="lazy"></button><h3>Skincare</h3><p>Os cuidados da noite, antes de dormir.</p><p class="cabe"><span>Cabe aqui</span>Limpeza, séruns e hidratantes</p></article>
   </div>
+
+  <h3 class="sub">No meu skincare noturno</h3>
+  <p class="intro">Sete produtos em 46 segundos. Toque num produto para ir até o momento dele no vídeo.</p>
+  <div class="rotina">
+    <div class="centro"><video id="ski" src="videos/skincare-noturno.mp4" poster="img/capa-skincare-noturno.jpg" controls playsinline preload="none" aria-label="Skincare noturno"></video></div>
+    <ul class="produtos">
+      <li><button type="button" data-v="ski" data-t="2.9" aria-label="Ver Cien Classic, demaquilante, no vídeo"><img src="img/produto-1.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Cien Classic</b>Demaquilante</p></li>
+      <li><button type="button" data-v="ski" data-t="7.9" aria-label="Ver Nivea, água micelar, no vídeo"><img src="img/produto-2.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Nivea</b>Água micelar</p></li>
+      <li><button type="button" data-v="ski" data-t="12.3" aria-label="Ver Glowith, sheet mask, no vídeo"><img src="img/produto-3.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Glowith</b>Sheet mask</p></li>
+      <li><button type="button" data-v="ski" data-t="20.2" aria-label="Ver Celimax Retinal Shot, dual cream, no vídeo"><img src="img/produto-4.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Celimax Retinal Shot</b>Dual cream</p></li>
+      <li><button type="button" data-v="ski" data-t="25.0" aria-label="Ver Celimax Retinal Shot, booster, no vídeo"><img src="img/produto-5.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Celimax Retinal Shot</b>Booster</p></li>
+      <li><button type="button" data-v="ski" data-t="30.7" aria-label="Ver Neutrogena Hydro Boost, creme para os olhos, no vídeo"><img src="img/produto-6.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Neutrogena Hydro Boost</b>Creme para os olhos</p></li>
+      <li><button type="button" data-v="ski" data-t="35.6" aria-label="Ver Cien Q10 Intense, patches para os olhos, no vídeo"><img src="img/produto-7.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Cien Q10 Intense</b>Patches para os olhos</p></li>
+    </ul>
+  </div>
+
+  <h3 class="sub">No meu skincare e make do dia</h3>
+  <p class="intro">Dez produtos em um minuto. Toque num produto para ir até o momento dele no vídeo.</p>
+  <div class="rotina">
+    <div class="centro"><video id="make" src="videos/skincare-make-do-dia.mp4" poster="img/capa-skincare-make.jpg" controls playsinline preload="none" aria-label="Skincare e make do dia"></video></div>
+    <ul class="produtos dez">
+      <li><button type="button" data-v="make" data-t="2.0" aria-label="Ver Pure &amp; Care, creme de rosto, no vídeo"><img src="img/make-1.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Pure &amp; Care</b>Creme de rosto</p></li>
+      <li><button type="button" data-v="make" data-t="8.5" aria-label="Ver Revuele, protetor solar FPS 50+, no vídeo"><img src="img/make-2.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Revuele</b>Protetor solar FPS 50+</p></li>
+      <li><button type="button" data-v="make" data-t="15.0" aria-label="Ver Maybelline Fit Me, corretivo, no vídeo"><img src="img/make-3.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Maybelline Fit Me</b>Corretivo</p></li>
+      <li><button type="button" data-v="make" data-t="19.5" aria-label="Ver W7, sombra de sobrancelha, no vídeo"><img src="img/make-4.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>W7</b>Sombra de sobrancelha</p></li>
+      <li><button type="button" data-v="make" data-t="23.5" aria-label="Ver Technic Brow Fxer, pasta de sobrancelha, no vídeo"><img src="img/make-5.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Technic Brow Fxer</b>Pasta de sobrancelha</p></li>
+      <li><button type="button" data-v="make" data-t="29.5" aria-label="Ver W7 Pink Blur, pó solto, no vídeo"><img src="img/make-6.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>W7 Pink Blur</b>Pó solto</p></li>
+      <li><button type="button" data-v="make" data-t="34.5" aria-label="Ver Blush, para as bochechas, no vídeo"><img src="img/make-7.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Blush</b>Para as bochechas</p></li>
+      <li><button type="button" data-v="make" data-t="39.0" aria-label="Ver Maybelline Sky High, rímel, no vídeo"><img src="img/make-8.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Maybelline Sky High</b>Rímel</p></li>
+      <li><button type="button" data-v="make" data-t="43.0" aria-label="Ver Iluminador, para dar luz à pele, no vídeo"><img src="img/make-9.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Iluminador</b>Para dar luz à pele</p></li>
+      <li><button type="button" data-v="make" data-t="48.0" aria-label="Ver Maybelline, óleo labial em gel, no vídeo"><img src="img/make-10.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Maybelline</b>Óleo labial em gel</p></li>
+    </ul>
+  </div>
+  <p class="nota">Não é publicidade. São os produtos da minha rotina.</p>
 </section>
 
 <section id="videos">
@@ -331,11 +377,29 @@ footer{padding:26px var(--lado);font-size:15px}
 const CONTATO = {
   email: 'emilyrossini004@gmail.com',
   instagram: 'emily.rossini_',   // só o nome, sem @
-  tiktok: 'ems.r00',
+  tiktok: 'daily.emss_',
   youtube: 'EmilySRossini'
 };
 
 const VIDEOS = [
+  {
+    titulo: 'Skincare + make do dia',
+    categorias: ['Skincare', 'Maquiagem'],
+    arquivo: 'videos/skincare-make-do-dia.mp4',
+    capa: 'img/capa-skincare-make.jpg',
+    duracao: '1 min',
+    texto: 'Do creme de rosto ao óleo labial, com os dez produtos que uso de manhã.',
+    pontos: ['Protetor solar antes da maquiagem', 'Cada produto na tela, com número e nome', 'Lista dos dez passos no final']
+  },
+  {
+    titulo: 'Skincare noturno',
+    categorias: ['Skincare'],
+    arquivo: 'videos/skincare-noturno.mp4',
+    capa: 'img/capa-skincare-noturno.jpg',
+    duracao: '46 s',
+    texto: 'Os sete passos da minha noite, com cada produto recortado na tela, com número e nome.',
+    pontos: ['Marca e tipo de cada produto', 'Textura e aplicação de perto', 'Lista dos sete passos no final']
+  },
   {
     titulo: 'Cabelo e maquiagem',
     categorias: ['Cabelo', 'Maquiagem'],
@@ -344,15 +408,6 @@ const VIDEOS = [
     duracao: '1 min 37 s',
     texto: 'Do cabelo molhado à maquiagem pronta, com os produtos que uso para sair de casa.',
     pontos: ['Finalização do cabelo cacheado', 'Maquiagem em passos numerados', 'Lembrete do protetor solar']
-  },
-  {
-    titulo: 'Rotina de skincare',
-    categorias: ['Skincare'],
-    arquivo: 'videos/skincare.mp4',
-    capa: 'img/capa-skincare.jpg',
-    duracao: '1 min 26 s',
-    texto: 'A rotina falada e com legenda, com um pente no lugar do microfone.',
-    pontos: ['Produtos mostrados para a câmera', 'Aplicação de perto', 'Máscara para os olhos no final']
   },
   {
     titulo: 'O corte da Allie em casa',
@@ -384,7 +439,7 @@ const cartoes = VIDEOS.map(v => {
   if (v.tituloNaCapa) tela.append(el('div', { className: 'titulo-capa', ariaHidden: 'true' }, v.tituloNaCapa[0], el('em', { textContent: v.tituloNaCapa[1] })));
   const play = el('button', { className: 'play', type: 'button', ariaLabel: 'Assistir: ' + v.titulo }, el('i', {}, icone('tocar')));
   play.onclick = () => {
-    document.querySelectorAll('.tela video, #vlog').forEach(x => x.pause());
+    document.querySelectorAll('.tela video, .centro video').forEach(x => x.pause());
     const filme = el('video', { src: v.arquivo, poster: v.capa, controls: true, playsInline: true });
     tela.replaceChildren(filme); filme.focus(); filme.play().catch(() => {});
   };
@@ -421,14 +476,15 @@ const canais = document.getElementById('canais');
   canais.append(li);
 });
 
-/* Tocar numa foto leva o vlog até aquele momento */
-const vlog = document.getElementById('vlog');
-document.querySelectorAll('.ponto button').forEach(b => b.onclick = () => {
-  const ir = () => { vlog.currentTime = +b.dataset.t; vlog.play().catch(() => {}); };
-  if (vlog.readyState) ir(); else { vlog.addEventListener('loadedmetadata', ir, { once: true }); vlog.load(); }
-  vlog.scrollIntoView({ block: 'center' });
+/* Tocar numa foto ou num produto leva o vídeo até aquele momento */
+const centrais = [...document.querySelectorAll('.centro video')];
+document.querySelectorAll('.ponto button, .produtos button').forEach(b => b.onclick = () => {
+  const video = document.getElementById(b.dataset.v || 'vlog');
+  const ir = () => { video.currentTime = +b.dataset.t; video.play().catch(() => {}); };
+  if (video.readyState) ir(); else { video.addEventListener('loadedmetadata', ir, { once: true }); video.load(); }
+  video.scrollIntoView({ block: 'center' });
 });
-vlog.addEventListener('play', () => document.querySelectorAll('.tela video').forEach(x => x.pause()));
+centrais.forEach(v => v.addEventListener('play', () => document.querySelectorAll('.tela video, .centro video').forEach(x => { if (x !== v) x.pause(); })));
 
 /* Os quatro momentos só tocam quando estão na tela */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
