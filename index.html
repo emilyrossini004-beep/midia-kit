@@ -322,6 +322,18 @@ footer{padding:26px var(--lado);font-size:15px}
       <li><button type="button" data-v="make" data-t="48.0" aria-label="Ver Maybelline, óleo labial em gel, no vídeo"><img src="img/make-10.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Maybelline</b>Óleo labial em gel</p></li>
     </ul>
   </div>
+  <h3 class="sub">Na minha finalização de 15 minutos</h3>
+  <p class="intro">Cinco produtos, do creme ao óleo. Toque num produto para ir até o momento dele no vídeo.</p>
+  <div class="rotina">
+    <div class="centro"><video id="cachos" src="videos/finalizacao-15-min.mp4" poster="img/capa-finalizacao.jpg" controls playsinline preload="none" aria-label="Finalização de 15 minutos"></video></div>
+    <ul class="produtos dez">
+      <li><button type="button" data-v="cachos" data-t="3.0" aria-label="Ver Garnier Fructis, creme de pentear sem enxágue, no vídeo"><img src="img/cachos-1.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Garnier Fructis</b>Creme de pentear sem enxágue</p></li>
+      <li><button type="button" data-v="cachos" data-t="7.0" aria-label="Ver Escova definidora, para definir os cachos, no vídeo"><img src="img/cachos-2.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Escova definidora</b>Para definir os cachos</p></li>
+      <li><button type="button" data-v="cachos" data-t="38.0" aria-label="Ver Gliss Total Repair, spray condicionador, no vídeo"><img src="img/cachos-3.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Gliss Total Repair</b>Spray condicionador</p></li>
+      <li><button type="button" data-v="cachos" data-t="42.0" aria-label="Ver Crasts difusor, secador com difusor, no vídeo"><img src="img/cachos-4.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>Crasts difusor</b>Secador com difusor</p></li>
+      <li><button type="button" data-v="cachos" data-t="46.5" aria-label="Ver OGX Argan Oil, óleo de argan, no vídeo"><img src="img/cachos-5.jpg" alt="" width="440" height="550" loading="lazy"></button><p><b>OGX Argan Oil</b>Óleo de argan</p></li>
+    </ul>
+  </div>
   <p class="nota">Não é publicidade. São os produtos da minha rotina.</p>
 </section>
 
@@ -382,6 +394,15 @@ const CONTATO = {
 };
 
 const VIDEOS = [
+  {
+    titulo: 'Finalização de 15 min',
+    categorias: ['Cabelo'],
+    arquivo: 'videos/finalizacao-15-min.mp4',
+    capa: 'img/capa-finalizacao.jpg',
+    duracao: '56 s',
+    texto: 'Como finalizo o cabelo cacheado em 15 minutos, do creme ao óleo.',
+    pontos: ['Divisão e escovação mecha por mecha', 'Cada produto na tela, com número e nome', 'Secagem com difusor']
+  },
   {
     titulo: 'Skincare + make do dia',
     categorias: ['Skincare', 'Maquiagem'],
